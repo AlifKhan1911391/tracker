@@ -147,7 +147,7 @@ function renderList() {
   box.replaceChildren();
 
   if (!data.devices.length) {
-    box.append(el("p", "empty", "No devices yet. Open the tracker page on a phone or computer and press Start tracking."));
+    box.append(el("p", "empty", "No devices yet. Open the tracker app on a phone and press Start tracking. It will appear here within a few seconds."));
     return;
   }
 
@@ -268,4 +268,3 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
 
 refresh();
 setInterval(refresh, POLL_MS);
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});

@@ -5,14 +5,15 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+# The old address still works.
+[[redirects]]
+  from = "/viewer.html"
+  to = "/"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]
-    Permissions-Policy = "geolocation=(self)"
+    Permissions-Policy = "geolocation=()"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "same-origin"
-
-[[headers]]
-  for = "/sw.js"
-  [headers.values]
-    Cache-Control = "no-cache"
