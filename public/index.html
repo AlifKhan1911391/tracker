@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Location Tracker</title>
+  <meta name="theme-color" content="#0b6bcb">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Location Tracker</h1>
+    <div class="actions">
+      <span id="pill" class="pill">Stopped</span>
+      <a href="/viewer.html">Live map</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" aria-labelledby="setup-h">
+      <h2 id="setup-h">This device</h2>
+      <label>Device name
+        <input id="name" maxlength="40" autocomplete="off" placeholder="e.g. Rafi's phone">
+      </label>
+      <label>Access key
+        <input id="key" type="password" autocomplete="off" placeholder="The TRACKER_KEY you set in Netlify">
+      </label>
+      <label>Send a location every
+        <select id="interval">
+          <option value="5">5 seconds</option>
+          <option value="10" selected>10 seconds</option>
+          <option value="30">30 seconds</option>
+          <option value="60">60 seconds</option>
+        </select>
+      </label>
+      <button id="toggle" class="primary" type="button">Start tracking</button>
+      <p id="msg" class="note" role="status" style="margin-top:12px"></p>
+    </section>
+
+    <section class="card" aria-labelledby="live-h">
+      <h2 id="live-h">Live readings</h2>
+      <dl class="grid">
+        <div><dt>Latitude</dt><dd id="r-lat">—</dd></div>
+        <div><dt>Longitude</dt><dd id="r-lng">—</dd></div>
+        <div><dt>Altitude</dt><dd id="r-alt">—</dd></div>
+        <div><dt>Accuracy</dt><dd id="r-acc">—</dd></div>
+        <div><dt>Speed</dt><dd id="r-speed">—</dd></div>
+        <div><dt>Last sent</dt><dd id="r-last">—</dd></div>
+        <div><dt>Points sent</dt><dd id="r-sent">0</dd></div>
+        <div><dt>Waiting to send</dt><dd id="r-queued">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <p class="note">
+        Browsers pause web pages when the screen locks or the tab is in the background, so this page tracks
+        reliably only while it stays open and visible (it asks the screen to stay awake). For true 24/7 tracking,
+        use the native Android app from the blueprint; it sends to the same server and shows up in the same live map.
+      </p>
+    </section>
+  </main>
+
+  <script src="/tracker.js"></script>
+</body>
+</html>

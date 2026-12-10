@@ -1,0 +1,10 @@
+{
+  "name": "location-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-device live location tracker for Netlify (static pages + Netlify Functions + Netlify Blobs).",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

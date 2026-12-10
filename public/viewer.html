@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Map · Location Tracker</title>
+  <meta name="theme-color" content="#0b6bcb">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Live Map</h1>
+      <div id="summary" class="note">Connecting…</div>
+    </div>
+    <div class="actions">
+      <button id="fit" class="small" type="button">Fit all</button>
+      <button id="rekey" class="small" type="button">Key</button>
+      <a href="/index.html">Tracker</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="list" aria-label="Devices"></aside>
+    <div id="map" role="application" aria-label="Map of device locations"></div>
+  </div>
+
+  <div id="gate" hidden>
+    <form id="gate-form" class="card">
+      <h2>Access key</h2>
+      <label>Enter the TRACKER_KEY to view devices
+        <input id="gate-key" type="password" autocomplete="off" required>
+      </label>
+      <button class="primary" type="submit">View devices</button>
+      <p id="gate-msg" class="note bad" role="alert" style="margin-top:12px"></p>
+    </form>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="/viewer.js"></script>
+</body>
+</html>
