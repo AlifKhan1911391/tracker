@@ -4,36 +4,63 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Live Locations</title>
-  <meta name="theme-color" content="#0b6bcb">
+  <meta name="theme-color" content="#0a1628">
+  <meta name="description" content="Live positions of your tracked devices.">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <link rel="stylesheet" href="/app.css">
 </head>
 <body>
-  <header class="top">
-    <div>
-      <h1>Live Locations</h1>
-      <div id="summary" class="note">Connecting…</div>
-    </div>
-    <div class="actions">
-      <button id="fit" class="small" type="button">Fit all</button>
-      <button id="rekey" class="small" type="button">Key</button>
-    </div>
-  </header>
+  <div class="app">
+    <header class="console-bar">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 108 108" aria-hidden="true">
+          <rect width="108" height="108" rx="24" fill="#0B2A5B"/>
+          <path fill="#14B8A6" d="M54,24C43,24 35,32.5 35,43C35,57 54,78 54,78C54,78 73,57 73,43C73,32.5 65,24 54,24Z"/>
+          <path fill="#FFFFFF" d="M46.5,43a7.5,7.5 0 1,0 15,0a7.5,7.5 0 1,0 -15,0Z"/>
+        </svg>
+        <span class="name">Live Locations<small>Device tracking</small></span>
+      </div>
+      <div class="spacer"></div>
+      <div id="readout" class="readout">Connecting…</div>
+      <div class="controls">
+        <button id="fit" class="ghost" type="button" title="Fit all devices on the map">Fit all</button>
+        <button id="keys" class="icon ghost" type="button" aria-label="Access key">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4 4 0 1 0 0 5.4L17 14v2h2v-2h2v-2l-2.3-2.3a4 4 0 0 0-4-5.4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10.5" cy="9" r="1.4" fill="currentColor"/></svg>
+        </button>
+        <button id="theme" class="icon ghost" type="button" aria-label="Switch between dark and light"></button>
+      </div>
+    </header>
 
-  <div class="layout">
-    <aside id="list" aria-label="Devices"></aside>
-    <div id="map" role="application" aria-label="Map of device locations"></div>
+    <div class="layout">
+      <aside class="rail" aria-label="Devices">
+        <div class="rail-label">Devices <span id="rail-count" class="rail-count"></span></div>
+        <div id="list"></div>
+      </aside>
+      <div id="map" role="application" aria-label="Map of device locations">
+        <div id="map-canvas"></div>
+      </div>
+    </div>
   </div>
 
-  <div id="gate" hidden>
-    <form id="gate-form" class="card">
-      <h2>Access key</h2>
-      <label>Enter the TRACKER_KEY to view devices
+  <div id="gate">
+    <form id="gate-form" class="terminal">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 108 108" aria-hidden="true">
+          <rect width="108" height="108" rx="24" fill="#0B2A5B"/>
+          <path fill="#14B8A6" d="M54,24C43,24 35,32.5 35,43C35,57 54,78 54,78C54,78 73,57 73,43C73,32.5 65,24 54,24Z"/>
+          <path fill="#FFFFFF" d="M46.5,43a7.5,7.5 0 1,0 15,0a7.5,7.5 0 1,0 -15,0Z"/>
+        </svg>
+        <span class="name">Live Locations</span>
+      </div>
+      <h1>Connect to your devices</h1>
+      <p class="lede">Enter the access key you set as TRACKER_KEY in Netlify.</p>
+      <div class="field">
+        <label for="gate-key">Access key</label>
         <input id="gate-key" type="password" autocomplete="off" required>
-      </label>
-      <button class="primary" type="submit">View devices</button>
-      <p id="gate-msg" class="note bad" role="alert" style="margin-top:12px"></p>
+      </div>
+      <p id="gate-msg" role="alert"></p>
+      <button class="primary" type="submit">Connect</button>
     </form>
   </div>
 
